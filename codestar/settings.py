@@ -5,7 +5,13 @@ Django settings for codestar project.
 import os
 from pathlib import Path
 
+import dj_database_url
+from dotenv import load_dotenv
+
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Reads your private .env file.
+load_dotenv(BASE_DIR / ".env")
 
 # The real key lives on Render. The fallback is for your laptop only.
 SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-not-secret")
@@ -54,11 +60,9 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "codestar.wsgi.application"
 
+# Connects to your Neon database.
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
+    "default": dj_database_url.parse(os.environ["DATABASE_URL"])
 }
 
 AUTH_PASSWORD_VALIDATORS = [
