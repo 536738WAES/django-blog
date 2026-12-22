@@ -20,6 +20,7 @@ SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-not-secret")
 DEBUG = "RENDER" not in os.environ
 
 ALLOWED_HOSTS = [".onrender.com", "127.0.0.1", "localhost"]
+CSRF_TRUSTED_ORIGINS = ["https://django-blog-ptc.onrender.com"]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
