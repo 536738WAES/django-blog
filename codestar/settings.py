@@ -13,6 +13,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Reads your private .env file.
 load_dotenv(BASE_DIR / ".env")
 
+import cloudinary
+
+cloudinary.config(secure=True)
+
 # The real key lives on Render. The fallback is for your laptop only.
 SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-not-secret")
 
@@ -31,9 +35,10 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "allauth",
     "allauth.account",
-        "crispy_forms",
+    "crispy_forms",
     "crispy_bootstrap5",
     "django_summernote",
+    "cloudinary",
     "blog",
     "about",
 ]
