@@ -3,6 +3,7 @@ Django settings for codestar project.
 """
 
 import os
+import sys
 from pathlib import Path
 
 import dj_database_url
@@ -78,6 +79,13 @@ WSGI_APPLICATION = "codestar.wsgi.application"
 DATABASES = {
     "default": dj_database_url.parse(os.environ["DATABASE_URL"])
 }
+
+# Tests use a temporary SQLite database, never the live one.
+if "test" in sys.argv:
+    DATABASES["default"] = {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": ":memory:",
+    }
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
