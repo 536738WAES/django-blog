@@ -1,5 +1,8 @@
-from django.http import HttpResponse
+from django.views import generic
+
+from .models import Post
 
 
-def my_blog(request):
-    return HttpResponse("Hello, Blog!")
+class PostList(generic.ListView):
+    queryset = Post.objects.all()
+    template_name = "blog/post_list.html"
