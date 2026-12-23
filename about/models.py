@@ -3,6 +3,8 @@ from django.db import models
 
 
 class About(models.Model):
+    """The text and picture shown on the About page."""
+
     title = models.CharField(max_length=200)
     profile_image = CloudinaryField("image", default="placeholder")
     updated_on = models.DateTimeField(auto_now=True)
@@ -13,6 +15,8 @@ class About(models.Model):
 
 
 class CollaborateRequest(models.Model):
+    """A message sent through the collaboration form."""
+
     name = models.CharField(max_length=200)
     email = models.EmailField()
     message = models.TextField()

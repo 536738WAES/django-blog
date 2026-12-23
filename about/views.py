@@ -6,7 +6,20 @@ from .models import About
 
 
 def about_me(request):
-    """Show the About page and handle the contact form."""
+    """
+    Show the latest About text and handle the collaboration form.
+
+    **Context**
+
+    ``about``
+        The most recently updated :model:`about.About`.
+    ``collaborate_form``
+        An instance of :form:`about.CollaborateForm`.
+
+    **Template**
+
+    :template:`about/about.html`
+    """
     about = About.objects.all().order_by("-updated_on").first()
 
     if request.method == "POST":

@@ -9,7 +9,7 @@ const deleteModal = new bootstrap.Modal(document.getElementById("deleteModal"));
 // Edit: copy the comment into the form, and point the form at the edit address.
 for (let button of editButtons) {
     button.addEventListener("click", (e) => {
-        let commentId = e.target.getAttribute("comment_id");
+        let commentId = e.target.getAttribute("data-comment-id");
         commentText.value = document.getElementById(`comment${commentId}`).innerText;
         submitButton.innerText = "Update";
         commentForm.setAttribute("action", `edit_comment/${commentId}/`);
@@ -22,7 +22,7 @@ let commentToDelete = null;
 
 for (let button of deleteButtons) {
     button.addEventListener("click", (e) => {
-        commentToDelete = e.target.getAttribute("comment_id");
+        commentToDelete = e.target.getAttribute("data-comment-id");
         deleteModal.show();
     });
 }

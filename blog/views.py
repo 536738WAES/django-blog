@@ -10,13 +10,43 @@ from .models import Comment, Post
 
 
 class PostList(generic.ListView):
+    """
+    Show published posts, six to a page.
+
+    **Context**
+
+    ``post_list``
+        Published instances of :model:`blog.Post`.
+
+    **Template**
+
+    :template:`blog/index.html`
+    """
+
     queryset = Post.objects.filter(status=1)
     template_name = "blog/index.html"
     paginate_by = 6
 
 
 def post_detail(request, slug):
-    """Show one published post, its comments and the comment form."""
+    """
+    Show one published :model:`blog.Post` with its comments and comment form.
+
+    **Context**
+
+    ``post``
+        The :model:`blog.Post` being read.
+    ``comments``
+        Approved :model:`blog.Comment` rows, plus the visitor's own.
+    ``comment_count``
+        The number of approved comments.
+    ``comment_form``
+        An instance of :form:`blog.CommentForm`.
+
+    **Template**
+
+    :template:`blog/post_detail.html`
+    """
     queryset = Post.objects.filter(status=1)
     post = get_object_or_404(queryset, slug=slug)
 
@@ -58,7 +88,7 @@ def post_detail(request, slug):
 @require_POST
 @login_required
 def comment_edit(request, slug, comment_id):
-    """Update your own comment. It then needs approving again."""
+    """Update your own :model:`blog.Comment`. It then needs approving again."""
     comment = get_object_or_404(
         Comment, pk=comment_id, post__slug=slug, author=request.user
     )
@@ -78,7 +108,7 @@ def comment_edit(request, slug, comment_id):
 @require_POST
 @login_required
 def comment_delete(request, slug, comment_id):
-    """Delete your own comment."""
+    """Delete your own :model:`blog.Comment`."""
     comment = get_object_or_404(
         Comment, pk=comment_id, post__slug=slug, author=request.user
     )
